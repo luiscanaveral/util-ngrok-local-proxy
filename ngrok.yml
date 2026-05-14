@@ -1,0 +1,14 @@
+version: "3"
+agent:
+  authtoken: [[your ngrok token]]
+
+tunnels:
+  troca-app:
+    proto: http
+    addr: 3000
+  troca-supabase:
+    proto: http
+    addr: 54321
+  troca-glitchtip:
+    proto: http
+    addr: 8000

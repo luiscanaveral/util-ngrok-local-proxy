@@ -1,0 +1,11 @@
+{
+  "name": "troca-local-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "kill": "node start.mjs kill",
+    "start": "node start.mjs start",
+    "restart": "node start.mjs restart",
+    "urls": "node start.mjs urls"
+  }
+}
