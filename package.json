@@ -5,7 +5,10 @@
   "scripts": {
     "kill": "node start.mjs kill",
     "start": "node start.mjs start",
+    "stop": "node start.mjs stop",
     "restart": "node start.mjs restart",
-    "urls": "node start.mjs urls"
+    "urls": "node start.mjs urls",
+    "check": "node check.mjs",
+    "usage":"node start.mjs usage   "
   }
 }

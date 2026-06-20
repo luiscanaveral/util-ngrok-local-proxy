@@ -201,6 +201,40 @@ async function main() {
     return;
   }
 
+  if (cmd === "stop") {
+    log("Stopping ngrok tunnels...");
+    const tunnels = await getTunnels();
+    if (tunnels) {
+      for (const name of Object.keys(tunnels)) {
+        try {
+          await fetch(`http://127.0.0.1:4040/api/tunnels/${name}`, { method: "DELETE" });
+          log(`  Stopped tunnel: ${name}`);
+        } catch {}
+      }
+    }
+    try { execSync("pkill -f 'ngrok start'", { stdio: "ignore" }); } catch {}
+    log("Ngrok stopped");
+    return;
+  }
+
+  if (cmd === "usage") {
+    try {
+      const res = await fetch("http://127.0.0.1:4040/api/tunnels");
+      const { tunnels } = await res.json();
+      log(`Active tunnels: ${tunnels.length}`);
+      for (const t of tunnels) {
+        const conns = t.metrics?.conns ?? {};
+        const http = t.metrics?.http ?? {};
+        log(`  ${t.name} (${t.public_url})`);
+        log(`    connections: total=${conns.count ?? 0}  rate=${conns.rate1?.toFixed(2) ?? 0}/s  p50=${conns.p50 ?? 0}ms`);
+        log(`    requests:    total=${http.count ?? 0}  rate=${http.rate1?.toFixed(2) ?? 0}/s  p50=${http.p50 ?? 0}ms`);
+      }
+    } catch {
+      log("Ngrok not running. Start it first with: node start.mjs start");
+    }
+    return;
+  }
+
   if (cmd === "urls") {
     const tunnels = await getTunnels();
     if (!tunnels || !tunnels["troca-app"]) {
@@ -213,11 +247,13 @@ async function main() {
     return;
   }
 
-  log("Usage: node start.mjs [start|restart|kill|urls]");
+  log("Usage: node start.mjs [start|stop|restart|kill|urls|usage]");
   log("  start    - Start ngrok tunnels & update configs");
+  log("  stop     - Stop ngrok and kill tunnel ports");
   log("  restart  - Kill ports, start dev server + ngrok, update envs");
   log("  kill     - Kill processes on ports 3000, 54321 and ngrok");
   log("  urls     - Show current ngrok tunnel URLs");
+  log("  usage    - Show tunnel connection & request metrics");
 }
 
 main().catch(console.error);

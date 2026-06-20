@@ -1,6 +1,6 @@
 version: "3"
 agent:
-  authtoken: [[your ngrok token]]
+  authtoken: 1kOZrfwo0D6MK0cqFHMDMcLJoxW_7mv1hJEh62HDKQVoe9sB4
 
 tunnels:
   troca-app:

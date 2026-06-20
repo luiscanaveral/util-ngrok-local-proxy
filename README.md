@@ -16,4 +16,5 @@ Local dev proxy using ngrok for Troca services.
 node start.mjs start     # Start ngrok tunnels + update configs
 node start.mjs restart   # Kill ports, start dev server + ngrok
 node start.mjs urls      # Show current tunnel URLs
+node start.mjs usage     # Show tunnel connection & request metrics
 ```
